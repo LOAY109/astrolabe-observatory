@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>أَسْطُرلاب | المرصد التفاعلي للسماء والهندسة الكونية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-void: #050810;
+      --bg-deep: #090E1B;
+      --bg-surface: rgba(13, 19, 34, 0.78);
+      --bg-surface-solid: #0E1526;
+      --gold-primary: #D8B25C;
+      --gold-bright: #F4DC9A;
+      --gold-dim: rgba(216, 178, 92, 0.16);
+      --gold-border: rgba(216, 178, 92, 0.24);
+      --cyan-star: #79C7FF;
+      --amber-star: #FFA06B;
+      --text-primary: #F5F0E6;
+      --text-secondary: #9CA6BA;
+      --text-muted: #6C778D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(28, 47, 89, 0.45), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 35%, rgba(216, 178, 92, 0.07), transparent 65%),
+        var(--bg-void);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .font-editorial {
+      font-family: 'Amiri', Georgia, serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(244, 220, 154, 0.1);
+    }
+
+    .glass-subtle {
+      background: rgba(13, 19, 34, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(216, 178, 92, 0.14);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF3D1 0%, #D8B25C 48%, #B58732 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E7C675 0%, #C3943B 100%);
+      color: #070A12;
+      font-weight: 600;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 200ms ease;
+      cursor: pointer;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(216, 178, 92, 0.32);
+      filter: brightness(1.06);
+    }
+    .btn-gold:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-ghost {
+      background: rgba(216, 178, 92, 0.08);
+      border: 1px solid rgba(216, 178, 92, 0.25);
+      color: var(--text-primary);
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+      cursor: pointer;
+    }
+    .btn-ghost:hover {
+      background: rgba(216, 178, 92, 0.16);
+      border-color: rgba(244, 220, 154, 0.5);
+    }
+    .btn-ghost.active {
+      background: rgba(216, 178, 92, 0.24);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    input[type="range"].astro-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(216, 178, 92, 0.2);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].astro-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF4D4, #D8B25C);
+      border: 2px solid #090E1B;
+      box-shadow: 0 0 12px rgba(216, 178, 92, 0.65);
+      cursor: pointer;
+      transition: transform 150ms ease;
+    }
+    input[type="range"].astro-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .star-catalog-card {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 260ms ease;
+      cursor: pointer;
+    }
+    .star-catalog-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(244, 220, 154, 0.5);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(216, 178, 92, 0.12);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(216, 178, 92, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(216, 178, 92, 0); }
+    }
+    .pulse-gold {
+      animation: pulseGold 2.2s infinite;
+    }
+
+    #toast {
+      transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .pulse-gold {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D8B25C]/30 selection:text-[#FFF3D1]">
+
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 pointer-events-auto" aria-label="التنقل الرئيسي">
+      <a href="#observatory" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8B25C] rounded-lg">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F4DC9A]/20 to-[#D8B25C]/5 border border-[#D8B25C]/40 flex items-center justify-center shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="#D8B25C" stroke-width="1.4" />
+            <circle cx="12" cy="12" r="5" stroke="#F4DC9A" stroke-width="1" stroke-dasharray="2 2" />
+            <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="#D8B25C" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="1.8" fill="#F4DC9A" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-editorial text-xl font-bold tracking-wide gold-gradient-text block">أَسْطُرلاب</span>
+          <span class="text-[10px] tracking-widest uppercase text-[#9CA6BA] hidden sm:block font-mono-num">ASTROLABE OBSERVATORY</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1.5 text-sm">
+        <a href="#observatory" class="px-3.5 py-2 rounded-xl text-[#F5F0E6] hover:bg-[#D8B25C]/15 transition-colors">القبة السماوية</a>
+        <a href="#catalog" class="px-3.5 py-2 rounded-xl text-[#9CA6BA] hover:text-[#F5F0E6] hover:bg-[#D8B25C]/15 transition-colors">فهرس النجوم العربية</a>
+        <a href="#geometry" class="px-3.5 py-2 rounded-xl text-[#9CA6BA] hover:text-[#F5F0E6] hover:bg-[#D8B25C]/15 transition-colors">مرسم الهندسة</a>
+        <a href="#audio-studio" class="px-3.5 py-2 rounded-xl text-[#9CA6BA] hover:text-[#F5F0E6] hover:bg-[#D8B25C]/15 transition-colors">الأوركسترا الكونية</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="header-audio-btn" type="button" class="btn-ghost min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-2" aria-label="تشغيل أو كتم الصوت الكوني">
+          <i data-lucide="volume-x" id="header-audio-icon" class="w-4 h-4 text-[#D8B25C]"></i>
+          <span id="header-audio-label" class="hidden sm:inline">الصوت الكوني</span>
+        </button>
+        <button id="header-game-btn" type="button" class="btn-gold min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>تحدي الراصد</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="observatory" class="relative min-h-[92vh] pt-24 pb-8 px-3 sm:px-6 flex flex-col justify-between overflow-hidden">
+      <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col gap-4">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-2">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D8B25C]/10 border border-[#D8B25C]/30 text-[#F4DC9A] text-xs mb-3">
+              <span class="w-2 h-2 rounded-full bg-[#D8B25C] pulse-gold"></span>
+              <span>رصد فلكي تفاعلي حي • سماء الجزيرة العربية</span>
+            </div>
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.2] text-[#F5F0E6]">
+              السماء كما رآها <span class="gold-gradient-text">علماء الفلك العرب</span>
+            </h1>
+            <p class="text-sm sm:text-base text-[#9CA6BA] mt-2.5 max-w-xl">
+              اسحب القبة السماوية لتدوير الكون ثلاثي الأبعاد، انقر على أي نجم لاكتشاف أصله العربي ومعزوفة تردده، أو اختبر مهارتك في تحدي الراصد.
+            </p>
+          </div>
+
+          <div class="glass-subtle rounded-2xl px-4 py-3 flex flex-wrap items-center gap-4 text-xs sm:text-sm shrink-0">
+            <div>
+              <div class="text-[#6C778D] text-[11px]">الزمن النجمي المحلي</div>
+              <div id="sidereal-clock" class="font-mono-num text-[#F4DC9A] font-semibold text-base">22:14:08</div>
+            </div>
+            <div class="w-px h-8 bg-[#D8B25C]/20"></div>
+            <div>
+              <div class="text-[#6C778D] text-[11px]">زاوية الأسطرلاب</div>
+              <div id="azimuth-readout" class="font-mono-num text-[#F5F0E6] font-medium">AZ 180° • ALT +28°</div>
+            </div>
+            <div class="w-px h-8 bg-[#D8B25C]/20 hidden sm:block"></div>
+            <div class="hidden sm:block">
+              <div class="text-[#6C778D] text-[11px]">أفضل رقم قياسي</div>
+              <div id="best-score-badge" class="font-mono-num text-[#79C7FF] font-semibold">0 نقطة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative flex-1 min-h-[520px] sm:min-h-[580px] rounded-3xl overflow-hidden border border-[#D8B25C]/30 bg-[#04070E] shadow-[0_25px_80px_rgba(0,0,0,0.75)]">
+          <canvas id="sky-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+
+          <div id="game-hud" class="hidden absolute top-4 inset-x-4 sm:inset-x-6 z-20 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="glass-panel rounded-2xl px-4 py-3 pointer-events-auto flex items-center gap-3 border-[#F4DC9A]/60">
+              <div class="w-10 h-10 rounded-xl bg-[#D8B25C]/20 border border-[#D8B25C]/50 flex items-center justify-center shrink-0">
+                <i data-lucide="crosshair" class="w-5 h-5 text-[#F4DC9A]"></i>
+              </div>
+              <div>
+                <div class="text-[11px] text-[#D8B25C] font-medium">الهدف المطلوب رصده:</div>
+                <div id="game-target-name" class="font-editorial text-xl font-bold text-[#FFF3D1]">الدَّبَران</div>
+                <div id="game-target-clue" class="text-xs text-[#9CA6BA]">عملاق برتقالي يمثل عين برج الثور</div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl px-4 py-2.5 pointer-events-auto flex items-center justify-between sm:justify-end gap-4">
+              <div class="text-center">
+                <div class="text-[10px] text-[#9CA6BA]">الوقت</div>
+                <div id="game-timer" class="font-mono-num text-lg font-bold text-[#FFA06B]">60s</div>
+              </div>
+              <div class="w-px h-7 bg-[#D8B25C]/20"></div>
+              <div class="text-center">
+                <div class="text-[10px] text-[#9CA6BA]">النقاط</div>
+                <div id="game-score" class="font-mono-num text-lg font-bold text-[#F4DC9A]">0</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="game-hint-btn" type="button" class="btn-ghost px-3 py-1.5 rounded-xl text-xs flex items-center gap-1" title="توجيه الرادار نحو النجم">
+                  <i data-lucide="radar" class="w-3.5 h-3.5 text-[#79C7FF]"></i>
+                  <span>تلميح</span>
+                </button>
+                <button id="game-stop-btn" type="button" class="btn-ghost px-2.5 py-1.5 rounded-xl text-xs text-[#FFA06B]" aria-label="إنهاء التحدي">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside id="star-inspector" class="absolute bottom-20 sm:bottom-24 start-3 sm:start-5 z-20 w-[calc(100%-1.5rem)] sm:w-80 glass-panel rounded-2xl p-4 transition-all duration-300">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span id="insp-color-dot" class="w-3.5 h-3.5 rounded-full bg-[#79C7FF] shadow-[0_0_12px_#79C7FF] shrink-0"></span>
+                <div>
+                  <h2 id="insp-ar-name" class="font-editorial text-2xl font-bold leading-none text-[#FFF3D1]">الشِّعْرى اليمانية</h2>
+                  <div id="insp-en-name" class="font-mono-num text-xs text-[#D8B25C] mt-1">Sirius • α Canis Majoris</div>
+                </div>
+              </div>
+              <button id="insp-play-note" type="button" class="btn-ghost w-9 h-9 rounded-xl flex items-center justify-center shrink-0" aria-label="عزف تردد النجم" title="عزف نغمة النجم">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#F4DC9A]"></i>
+              </button>
+            </div>
+            <p id="insp-desc" class="text-xs sm:text-sm text-[#CBD3E3] mt-3 leading-relaxed">
+              ألمع نجم في سماء الليل على الإطلاق. سُمّي باليمانية لأنه يغيب جهة اليمن، وذُكر في القرآن الكريم، واتخذه العرب دليلاً للمواسم.
+            </p>
+            <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-[#D8B25C]/15 text-center">
+              <div class="bg-[#070B14]/70 rounded-xl py-1.5 px-2">
+                <div class="text-[10px] text-[#6C778D]">البُعد</div>
+                <div id="insp-dist" class="font-mono-num text-xs font-semibold text-[#F5F0E6]">8.6 ly</div>
+              </div>
+              <div class="bg-[#070B14]/70 rounded-xl py-1.5 px-2">
+                <div class="text-[10px] text-[#6C778D]">القدر الظاهري</div>
+                <div id="insp-mag" class="font-mono-num text-xs font-semibold text-[#F4DC9A]">-1.46</div>
+              </div>
+              <div class="bg-[#070B14]/70 rounded-xl py-1.5 px-2">
+                <div class="text-[10px] text-[#6C778D]">الكوكبة</div>
+                <div id="insp-const" class="text-xs font-medium text-[#79C7FF] truncate">الكلب الأكبر</div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="absolute top-4 end-4 z-10 flex flex-col gap-2" id="dome-side-controls">
+            <button id="zoom-in-btn" type="button" class="glass-panel w-10 h-10 rounded-xl flex items-center justify-center text-[#F5F0E6] hover:border-[#F4DC9A] transition-colors cursor-pointer" aria-label="تقريب القبة">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+            <button id="zoom-out-btn" type="button" class="glass-panel w-10 h-10 rounded-xl flex items-center justify-center text-[#F5F0E6] hover:border-[#F4DC9A] transition-colors cursor-pointer" aria-label="تبعيد القبة">
+              <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <button id="reset-view-btn" type="button" class="glass-panel w-10 h-10 rounded-xl flex items-center justify-center text-[#D8B25C] hover:border-[#F4DC9A] transition-colors cursor-pointer" aria-label="إعادة ضبط الزاوية" title="إعادة ضبط الزاوية">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="absolute bottom-3 inset-x-3 sm:inset-x-5 z-20 glass-panel rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="toggle-astrolabe" type="button" class="btn-ghost active min-h-[36px] px-3 py-1 rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="orbit" class="w-3.5 h-3.5"></i>
+                <span>حلقات الأسطرلاب</span>
+              </button>
+              <button id="toggle-lines" type="button" class="btn-ghost active min-h-[36px] px-3 py-1 rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
+                <span>الكوكبات</span>
+              </button>
+              <button id="toggle-labels" type="button" class="btn-ghost active min-h-[36px] px-3 py-1 rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+                <span>الأسماء</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3 flex-1 min-w-[220px] max-w-md">
+              <button id="time-play-btn" type="button" class="btn-ghost active w-9 h-9 rounded-xl flex items-center justify-center shrink-0" aria-label="تشغيل أو إيقاف دوران الزمن">
+                <i data-lucide="pause" id="time-play-icon" class="w-4 h-4"></i>
+              </button>
+              <div class="flex-1">
+                <div class="flex items-center justify-between text-[11px] text-[#9CA6BA] mb-1">
+                  <span>آلة الزمن الفلكي</span>
+                  <span id="time-speed-label" class="font-mono-num text-[#F4DC9A]">دوران ناعم • 60x</span>
+                </div>
+                <input id="time-scrubber" type="range" min="0" max="1440" value="1334" class="astro-slider" aria-label="التحكم في وقت الليل" />
+              </div>
+              <button id="time-speed-btn" type="button" class="btn-ghost min-h-[36px] px-2.5 py-1 rounded-xl font-mono-num text-xs shrink-0" title="تغيير سرعة الدوران">60x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="py-16 sm:py-24 px-4 sm:px-6 reveal-section">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono-num tracking-widest uppercase text-[#D8B25C]">CATALOG OF ARABIC STARS</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#F5F0E6] mt-1">فهرس النجوم ذات الأصل العربي</h2>
+            <p class="text-sm sm:text-base text-[#9CA6BA] mt-2 max-w-2xl">
+              أكثر من ثلثي النجوم اللامعة في الفهارس الفلكية العالمية اليوم ما زالت تحمل أسماءها العربية. اختر أي نجم لتوجيه القبة السماوية نحوه فوراً.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="تصفية النجوم حسب الطيف">
+            <button type="button" data-filter="all" class="catalog-filter btn-ghost active min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm">الكل (14)</button>
+            <button type="button" data-filter="blue" class="catalog-filter btn-ghost min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm">عملاقة زرقاء</button>
+            <button type="button" data-filter="gold" class="catalog-filter btn-ghost min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm">بيضاء وذهبية</button>
+            <button type="button" data-filter="red" class="catalog-filter btn-ghost min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm">عملاقة حمراء</button>
+          </div>
+        </div>
+
+        <div id="star-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <section id="geometry" class="py-16 sm:py-24 px-4 sm:px-6 reveal-section">
+      <div class="max-w-7xl mx-auto">
+        <div class="glass-panel rounded-3xl p-5 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <div>
+                <span class="text-xs font-mono-num tracking-widest uppercase text-[#D8B25C]">SACRED GEOMETRY STUDIO</span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#F5F0E6] mt-1">مرسم الهندسة النجمية</h2>
+                <p class="text-sm text-[#9CA6BA] mt-2">
+                  صمّم لوحة هندسية نجمية مستوحاة من شبكات الأسطرلاب والزخرفة الهندسية العربية بمعادلات رياضية فورية، وصدّرها بدقة فائقة كصورة PNG.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-[#CBD3E3]">عدد رؤوس النجمة (التماثل)</span>
+                    <span id="geo-folds-val" class="font-mono-num text-[#F4DC9A] font-semibold">12 رأس</span>
+                  </div>
+                  <input id="geo-folds" type="range" min="6" max="24" step="2" value="12" class="astro-slider" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-[#CBD3E3]">حدّة التداخل الهندسي</span>
+                    <span id="geo-depth-val" class="font-mono-num text-[#F4DC9A] font-semibold">48%</span>
+                  </div>
+                  <input id="geo-depth" type="range" min="20" max="78" value="48" class="astro-slider" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="text-[#CBD3E3]">طبقات المدارات المتداخلة</span>
+                    <span id="geo-layers-val" class="font-mono-num text-[#F4DC9A] font-semibold">4 طبقات</span>
+                  </div>
+                  <input id="geo-layers" type="range" min="1" max="6" value="4" class="astro-slider" />
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs text-[#CBD3E3] mb-2">لوحة الألوان</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" data-palette="brass" class="geo-palette-btn btn-ghost active py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-[#D8B25C]"></span>
+                    <span>نحاس</span>
+                  </button>
+                  <button type="button" data-palette="lapis" class="geo-palette-btn btn-ghost py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-[#6EC6FF]"></span>
+                    <span>لازورد</span>
+                  </button>
+                  <button type="button" data-palette="emerald" class="geo-palette-btn btn-ghost py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-[#4ADE80]"></span>
+                    <span>زمرد</span>
+                  </button>
+                  <button type="button" data-palette="crimson" class="geo-palette-btn btn-ghost py-2 px-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-[#FB7185]"></span>
+                    <span>ياقوت</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button id="geo-export-btn" type="button" class="btn-gold min-h-[44px] px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 flex-1 justify-center">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>تصدير كلوحة PNG</span>
+                </button>
+                <button id="geo-random-btn" type="button" class="btn-ghost min-h-[44px] px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                  <i data-lucide="shuffle" class="w-4 h-4 text-[#D8B25C]"></i>
+                  <span>توليد عشوائي</span>
+                </button>
+                <button id="geo-animate-btn" type="button" class="btn-ghost active min-h-[44px] w-11 rounded-xl flex items-center justify-center" aria-label="إيقاف أو تشغيل الحركة" title="تبديل الحركة">
+                  <i data-lucide="play" id="geo-animate-icon" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col items-center">
+              <div class="relative w-full max-w-[520px] aspect-square rounded-3xl overflow-hidden border border-[#D8B25C]/30 bg-[#050811] shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+                <canvas id="geo-canvas" class="w-full h-full block"></canvas>
+                <div class="absolute bottom-3 inset-x-4 flex items-center justify-between text-[11px] font-mono-num text-[#9CA6BA] pointer-events-none">
+                  <span id="geo-formula-badge">SYMMETRY: 12-FOLD • R=0.48</span>
+                  <span>1600×1600 EXPORT READY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audio-studio" class="py-16 sm:py-24 px-4 sm:px-6 reveal-section">
+      <div class="max-w-7xl mx-auto">
+        <div class="glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs font-mono-num tracking-widest uppercase text-[#D8B25C]">GENERATIVE WEB AUDIO ENGINE</span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#F5F0E6]">الأوركسترا الكونية الحية</h2>
+              <p class="text-sm text-[#9CA6BA]">
+                محرّك صوتي مبرمج بالكامل عبر Web Audio API دون أي ملفات خارجية. اختر المقام الموسيقي لتوليد أجواء فلكية هادئة، واعزف النغمات يدوياً أو عند النقر على النجوم.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-scale="hijaz" class="scale-btn btn-ghost active min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm">مقام الحجاز الكوني</button>
+                <button type="button" data-scale="pentatonic" class="scale-btn btn-ghost min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm">خماسي هادئ</button>
+                <button type="button" data-scale="nebula" class="scale-btn btn-ghost min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm">همس السديم</button>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2">
+                <button id="studio-audio-toggle" type="button" class="btn-gold min-h-[44px] px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                  <i data-lucide="play" id="studio-audio-icon" class="w-4 h-4"></i>
+                  <span id="studio-audio-text">تشغيل المشهد الصوتي</span>
+                </button>
+                <div class="flex-1 max-w-[180px]">
+                  <div class="flex justify-between text-[11px] text-[#9CA6BA] mb-1">
+                    <span>مستوى الصوت</span>
+                    <span id="vol-label" class="font-mono-num">65%</span>
+                  </div>
+                  <input id="audio-volume" type="range" min="0" max="100" value="65" class="astro-slider" />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div class="rounded-2xl overflow-hidden border border-[#D8B25C]/25 bg-[#04070E] h-36 relative">
+                <canvas id="wave-canvas" class="w-full h-full block"></canvas>
+                <div class="absolute top-2.5 start-3 text-[11px] font-mono-num text-[#D8B25C]/80">LIVE HARMONIC SPECTRUM</div>
+              </div>
+
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5" id="note-pads">
+                <button type="button" data-note-idx="0" class="note-pad glass-subtle hover:border-[#F4DC9A] rounded-2xl py-4 px-2 text-center transition-all cursor-pointer active:scale-95">
+                  <div class="font-editorial text-lg text-[#F4DC9A]">الشِّعرى</div>
+                  <div class="font-mono-num text-[10px] text-[#9CA6BA] mt-0.5">D4</div>
+                </button>
+                <button type="button" data-note-idx="1" class="note-pad glass-subtle hover:border-[#F4DC9A] rounded-2xl py-4 px-2 text-center transition-all cursor-pointer active:scale-95">
+                  <div class="font-editorial text-lg text-[#F4DC9A]">سُهَيل</div>
+                  <div class="font-mono-num text-[10px] text-[#9CA6BA] mt-0.5">Eb4</div>
+                </button>
+                <button type="button" data-note-idx="2" class="note-pad glass-subtle hover:border-[#F4DC9A] rounded-2xl py-4 px-2 text-center transition-all cursor-pointer active:scale-95">
+                  <div class="font-editorial text-lg text-[#F4DC9A]">الدَّبَران</div>
+                  <div class="font-mono-num text-[10px] text-[#9CA6BA] mt-0.5">F#4</div>
+                </button>
+                <button type="button" data-note-idx="3" class="note-pad glass-subtle hover:border-[#F4DC9A] rounded-2xl py-4 px-2 text-center transition-all cursor-pointer active:scale-95">
+                  <div class="font-editorial text-lg text-[#F4DC9A]">النسر</div>
+                  <div class="font-mono-num text-[10px] text-[#9CA6BA] mt-0.5">G4</div>
+                </button>
+                <button type="button" data-note-idx="4" class="note-pad glass-subtle hover:border-[#F4DC9A] rounded-2xl py-4 px-2 text-center transition-all cursor-pointer active:scale-95">
+                  <div class="font-editorial text-lg text-[#F4DC9A]">العَيّوق</div>
+                  <div class="font-mono-num text-[10px] text-[#9CA6BA] mt-0.5">A4</div>
+                </button>
+                <button type="button" data-note-idx="5" class="note-pad glass-subtle hover:border-[#F4DC9A] rounded-2xl py-4 px-2 text-center transition-all cursor-pointer active:scale-95">
+                  <div class="font-editorial text-lg text-[#F4DC9A]">الثُّرَيّا</div>
+                  <div class="font-mono-num text-[10px] text-[#9CA6BA] mt-0.5">D5</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#D8B25C]/15 py-8 px-4 sm:px-6 text-center text-xs sm:text-sm text-[#6C778D]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-editorial text-lg font-bold gold-gradient-text">أَسْطُرلاب</span>
+        <span>•</span>
+        <span>مرصد تفاعلي بُني بالكامل من الصفر بتقنيات Web Canvas & Web Audio</span>
+      </div>
+      <div class="font-mono-num text-xs text-[#9CA6BA]">CRAFTED FOR THE CHALLENGE</div>
+    </div>
+  </footer>
+
+  <div id="result-modal" class="hidden fixed inset-0 z-50 bg-[#03050B]/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 text-center border-[#F4DC9A]/40">
+      <div class="w-16 h-16 rounded-2xl bg-[#D8B25C]/15 border border-[#D8B25C]/40 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="award" class="w-8 h-8 text-[#F4DC9A]"></i>
+      </div>
+      <h3 class="font-editorial text-3xl font-bold text-[#FFF3D1]">انتهى وقت الرصد!</h3>
+      <p id="modal-rank" class="text-sm text-[#D8B25C] font-medium mt-1">الرتبة: فلكي متمرّس</p>
+      <div class="grid grid-cols-2 gap-3 my-6">
+        <div class="bg-[#070B14]/80 rounded-2xl p-3 border border-[#D8B25C]/15">
+          <div class="text-xs text-[#9CA6BA]">مجموع النقاط</div>
+          <div id="modal-score" class="font-mono-num text-2xl font-bold text-[#F4DC9A] mt-1">0</div>
+        </div>
+        <div class="bg-[#070B14]/80 rounded-2xl p-3 border border-[#D8B25C]/15">
+          <div class="text-xs text-[#9CA6BA]">نجوم مرصودة</div>
+          <div id="modal-hits" class="font-mono-num text-2xl font-bold text-[#79C7FF] mt-1">0</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="modal-replay-btn" type="button" class="btn-gold flex-1 min-h-[44px] rounded-xl text-sm">جولة جديدة</button>
+        <button id="modal-close-btn" type="button" class="btn-ghost min-h-[44px] px-5 rounded-xl text-sm">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 z-50 glass-panel rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-[#FFF3D1] opacity-0 pointer-events-none translate-y-3 flex items-center gap-2">
+    <i data-lucide="sparkles" class="w-4 h-4 text-[#D8B25C]"></i>
+    <span id="toast-text">تم التحديث</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STARS = [
+        {
+          id: 'sirius', ar: 'الشِّعْرى اليمانية', en: 'Sirius', bayer: 'α Canis Majoris',
+          constAr: 'الكلب الأكبر', ra: 101.28, dec: -16.71, mag: -1.46, dist: '8.6 ly',
+          color: '#A8D8FF', type: 'blue', noteIdx: 0,
+          clue: 'ألمع نجم في سماء الليل على الإطلاق في كوكبة الكلب الأكبر',
+          desc: 'ألمع نجم في سماء الليل على الإطلاق. سُمّي باليمانية لأنه يغيب جهة اليمن، وذُكر في القرآن الكريم، واتخذه العرب دليلاً للمواسم.'
+        },
+        {
+          id: 'canopus', ar: 'سُهَيل', en: 'Canopus', bayer: 'α Carinae',
+          constAr: 'الجؤجؤ', ra: 95.98, dec: -52.69, mag: -0.74, dist: '310 ly',
+          color: '#FFF4D6', type: 'gold', noteIdx: 1,
+          clue: 'ثاني ألمع نجم في السماء، يبشّر طلوعه بانكسار حر الصيف في الجزيرة العربية',
+          desc: 'ثاني ألمع نجوم السماء وأشهرها في التراث العربي. يُعد طلوعه أواخر أغسطس بشارة بانكسار شدة الحر وبداية اعتدال الأجواء.'
+        },
+        {
+          id: 'arcturus', ar: 'السِّماك الرّامح', en: 'Arcturus', bayer: 'α Boötis',
+          constAr: 'العوّاء', ra: 213.91, dec: 19.18, mag: -0.05, dist: '36.7 ly',
+          color: '#FFBA7A', type: 'red', noteIdx: 2,
+          clue: 'عملاق برتقالي لامع في النصف الشمالي من السماء',
+          desc: 'ألمع نجم في النصف الشمالي من القبة السماوية. سُمّي بالسماك لسموّه وارتفاعه، والرامح لأن العرب تخيلوا بجانبه رمحاً من النجوم.'
+        },
+        {
+          id: 'vega', ar: 'النَّسْر الواقع', en: 'Vega', bayer: 'α Lyrae',
+          constAr: 'القيثارة', ra: 279.23, dec: 38.78, mag: 0.03, dist: '25.0 ly',
+          color: '#B5E0FF', type: 'blue', noteIdx: 3,
+          clue: 'نجم أزرق-أبيض لامع اشتُق اسمه العالمي Vega من كلمة «الواقع» العربية',
+          desc: 'اشتُق اسمه العالمي Vega مباشرة من الكلمة العربية «الواقع»، إذ تخيله العرب نسراً يضم جناحيه كأنه يهمّ بالهبوط.'
+        },
+        {
+          id: 'capella', ar: 'العَيُّوق', en: 'Capella', bayer: 'α Aurigae',
+          constAr: 'ممسك الأعنة', ra: 79.17, dec: 45.99, mag: 0.08, dist: '42.9 ly',
+          color: '#FFE6A3', type: 'gold', noteIdx: 4,
+          clue: 'نجم ذهبي ساطع يُعد من أوائل النجوم التي اعتمدها الملاحون شمالاً',
+          desc: 'نظام نجمي رباعي يظهر للعين كجرم ذهبي ساطع، وسُمّي العَيّوق لأنه يعوق الدبران عن اللحاق بالثريا في الأساطير العربية.'
+        },
+        {
+          id: 'rigel', ar: 'رِجل الجبّار', en: 'Rigel', bayer: 'β Orionis',
+          constAr: 'الجبار', ra: 78.63, dec: -8.20, mag: 0.13, dist: '860 ly',
+          color: '#88C8FF', type: 'blue', noteIdx: 5,
+          clue: 'عملاق أزرق هائل في أسفل كوكبة الجبار واسمه مأخوذ من «رِجل»',
+          desc: 'عملاق أزرق فائق اللمعان يفوق سطوع الشمس بعشرات الآلاف من المرات، واسمه العالمي Rigel مأخوذ حرفياً من «رِجل الجبار».'
+        },
+        {
+          id: 'betelgeuse', ar: 'مَنكِب الجوزاء', en: 'Betelgeuse', bayer: 'α Orionis',
+          constAr: 'الجبار', ra: 88.79, dec: 7.40, mag: 0.42, dist: '548 ly',
+          color: '#FF8559', type: 'red', noteIdx: 2,
+          clue: 'عملاق أحمر فائق في كتف كوكبة الجبار',
+          desc: 'أحد أضخم النجوم المعروفة؛ لو وُضع مكان الشمس لابتلع مدار المريخ. اسمه العالمي تحريف لعبارة «يد الجوزاء» أو «منكب الجوزاء».'
+        },
+        {
+          id: 'altair', ar: 'النَّسْر الطائر', en: 'Altair', bayer: 'α Aquilae',
+          constAr: 'العقاب', ra: 297.69, dec: 8.86, mag: 0.76, dist: '16.7 ly',
+          color: '#DCEEFF', type: 'gold', noteIdx: 3,
+          clue: 'نجم سريع الدوران اشتُق اسمه العالمي Altair من «الطائر»',
+          desc: 'أحد أقرب النجوم اللامعة إلى الأرض، ويدور حول نفسه بسرعة هائلة تجعل شكله مفلطحاً. اسمه العالمي مأخوذ من «النسر الطائر».'
+        },
+        {
+          id: 'aldebaran', ar: 'الدَّبَران', en: 'Aldebaran', bayer: 'α Tauri',
+          constAr: 'الثور', ra: 68.98, dec: 16.50, mag: 0.86, dist: '65.3 ly',
+          color: '#FF9E64', type: 'red', noteIdx: 1,
+          clue: 'عملاق برتقالي يمثل عين الثور ويتبع عنقود الثريا في السماء',
+          desc: 'سُمّي الدبران لأنه «يدبر» أي يتبع عنقود الثريا في حركته عبر السماء، وهو من أشهر منازل القمر عند العرب.'
+        },
+        {
+          id: 'antares', ar: 'قَلب العقرب', en: 'Antares', bayer: 'α Scorpii',
+          constAr: 'العقرب', ra: 247.35, dec: -26.43, mag: 0.96, dist: '550 ly',
+          color: '#FF6B4A', type: 'red', noteIdx: 0,
+          clue: 'نجم أحمر متوهج يتوسط كوكبة العقرب',
+          desc: 'عملاق أحمر فائق يتوسط كوكبة العقرب، عُرف بلونه الياقوتي المميز الذي ينافس كوكب المريخ في السماء.'
+        },
+        {
+          id: 'deneb', ar: 'ذَنَب الدجاجة', en: 'Deneb', bayer: 'α Cygni',
+          constAr: 'الدجاجة', ra: 310.35, dec: 45.28, mag: 1.25, dist: '2600 ly',
+          color: '#C7E4FF', type: 'blue', noteIdx: 4,
+          clue: 'عملاق أبيض-أزرق بعيد جداً يشكّل ذيل كوكبة الدجاجة',
+          desc: 'من أشد النجوم لمعاناً في مجرتنا؛ رغم بُعده الشاسع يظل مرئياً بوضوح كأحد رؤوس «مثلث الصيف». اسمه العالمي مأخوذ من «ذَنَب».'
+        },
+        {
+          id: 'fomalhaut', ar: 'فَم الحوت', en: 'Fomalhaut', bayer: 'α Piscis Austrini',
+          constAr: 'الحوت الجنوبي', ra: 344.41, dec: -29.62, mag: 1.16, dist: '25.1 ly',
+          color: '#E5F2FF', type: 'gold', noteIdx: 5,
+          clue: 'نجم وحيد ساطع في سماء الخريف واسمه العالمي تحريف لـ «فم الحوت»',
+          desc: 'نجم فتيّ محاط بقرص كوكبي غباري مدهش، ويُعد من النجوم الملكية الأربعة القديمة؛ حافظ اسمه العالمي على أصله العربي حرفياً.'
+        },
+        {
+          id: 'polaris', ar: 'الجُدَيّ (نجم القطب)', en: 'Polaris', bayer: 'α Ursae Minoris',
+          constAr: 'الدب الأصغر', ra: 37.95, dec: 89.26, mag: 1.98, dist: '433 ly',
+          color: '#FFF2C6', type: 'gold', noteIdx: 0,
+          clue: 'نجم الشمال الثابت الذي تدور حوله القبة السماوية',
+          desc: 'البوصلة الأزلية للرحالة والقوافل في الصحراء والبحر؛ يقع تقريباً فوق القطب السماوي الشمالي مباشرة فيبدو ثابتاً بينما يدور الليل حوله.'
+        },
+        {
+          id: 'pleiades', ar: 'الثُّرَيّا', en: 'Pleiades', bayer: 'M45 • العنقود النجمي',
+          constAr: 'الثور', ra: 56.75, dec: 24.11, mag: 1.60, dist: '444 ly',
+          color: '#79C7FF', type: 'blue', noteIdx: 5,
+          clue: 'أشهر عنقود نجمي أزرق مفتوح تغنّى به الشعراء العرب',
+          desc: 'عنقود من النجوم الزرقاء الفتيّة المتلألئة، ضرب به العرب المثل في الجمال والرفعة والاجتماع، وجعلوه ميزاناً لتحديد الفصول.'
+        }
+      ];
+
+      const CONSTELLATION_EDGES = [
+        ['betelgeuse', 'rigel'],
+        ['aldebaran', 'pleiades'],
+        ['vega', 'deneb'],
+        ['deneb', 'altair'],
+        ['altair', 'vega'],
+        ['sirius', 'rigel'],
+        ['sirius', 'canopus'],
+        ['arcturus', 'vega'],
+        ['capella', 'aldebaran']
+      ];
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const txt = document.getElementById('toast-text');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-3');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-3');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      const SCALES = {
+        hijaz: { name: 'مقام الحجاز', freqs: [293.66, 311.13, 369.99, 392.00, 440.00, 587.33], labels: ['D4', 'Eb4', 'F#4', 'G4', 'A4', 'D5'], drone: 146.83 },
+        pentatonic: { name: 'خماسي هادئ', freqs: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25], labels: ['C4', 'D4', 'E4', 'G4', 'A4', 'C5'], drone: 130.81 },
+        nebula: { name: 'همس السديم', freqs: [220.00, 261.63, 329.63, 392.00, 493.88, 659.25], labels: ['A3', 'C4', 'E4', 'G4', 'B4', 'E5'], drone: 110.00 }
+      };
+
+      const audioState = {
+        ctx: null,
+        masterGain: null,
+        analyser: null,
+        droneOsc1: null,
+        droneOsc2: null,
+        droneGain: null,
+        isPlaying: false,
+        scale: 'hijaz',
+        volume: 0.65
+      };
+
+      function ensureAudio() {
+        if (!audioState.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          audioState.ctx = new AudioCtx();
+          audioState.masterGain = audioState.ctx.createGain();
+          audioState.masterGain.gain.value = audioState.volume * 0.45;
+          audioState.analyser = audioState.ctx.createAnalyser();
+          audioState.analyser.fftSize = 128;
+          audioState.masterGain.connect(audioState.analyser);
+          audioState.analyser.connect(audioState.ctx.destination);
+        }
+        if (audioState.ctx.state === 'suspended') {
+          audioState.ctx.resume();
+        }
+        return true;
+      }
+
+      function playStarChime(noteIdx, boost = 1) {
+        if (!ensureAudio()) return;
+        const ctx = audioState.ctx;
+        const scale = SCALES[audioState.scale];
+        const freq = scale.freqs[noteIdx % scale.freqs.length];
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const overGain = ctx.createGain();
+        overGain.gain.setValueAtTime(0.14, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.26 * boost, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+        osc.connect(gain);
+        overtone.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(audioState.masterGain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 2.5);
+        overtone.stop(now + 2.5);
+      }
+
+      function playFeedbackTone(isSuccess) {
+        if (!ensureAudio()) return;
+        const ctx = audioState.ctx;
+        const now = ctx.currentTime;
+        const notes = isSuccess ? [440, 554.37, 659.25] : [220, 196];
+        notes.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = isSuccess ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.08);
+          g.gain.setValueAtTime(0.001, now + idx * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.2, now + idx * 0.08 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
+          osc.connect(g);
+          g.connect(audioState.masterGain);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.48);
+        });
+      }
+
+      function toggleAmbientDrone() {
+        if (!ensureAudio()) return;
+        const ctx = audioState.ctx;
+        if (!audioState.isPlaying) {
+          const baseFreq = SCALES[audioState.scale].drone;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc1.type = 'sine';
+          osc1.frequency.value = baseFreq;
+          osc2.type = 'triangle';
+          osc2.frequency.value = baseFreq * 1.5;
+
+          filter.type = 'lowpass';
+          filter.frequency.value = 340;
+
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 1.2);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioState.masterGain);
+
+          osc1.start();
+          osc2.start();
+
+          audioState.droneOsc1 = osc1;
+          audioState.droneOsc2 = osc2;
+          audioState.droneGain = gain;
+          audioState.isPlaying = true;
+          playStarChime(0, 0.8);
+        } else {
+          if (audioState.droneGain) {
+            audioState.droneGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.4);
+          }
+          setTimeout(() => {
+            if (audioState.droneOsc1) { try { audioState.droneOsc1.stop(); } catch (e) {} }
+            if (audioState.droneOsc2) { try { audioState.droneOsc2.stop(); } catch (e) {} }
+            audioState.droneOsc1 = null;
+            audioState.droneOsc2 = null;
+          }, 420);
+          audioState.isPlaying = false;
+        }
+        updateAudioUI();
+      }
+
+      function updateAudioUI() {
+        const hBtn = document.getElementById('header-audio-btn');
+        const hIcon = document.getElementById('header-audio-icon');
+        const sIcon = document.getElementById('studio-audio-icon');
+        const sText = document.getElementById('studio-audio-text');
+        if (audioState.isPlaying) {
+          hBtn.classList.add('active');
+          hIcon.setAttribute('data-lucide', 'volume-2');
+          sIcon.setAttribute('data-lucide', 'square');
+          sText.textContent = 'إيقاف المشهد الصوتي';
+        } else {
+          hBtn.classList.remove('active');
+          hIcon.setAttribute('data-lucide', 'volume-x');
+          sIcon.setAttribute('data-lucide', 'play');
+          sText.textContent = 'تشغيل المشهد الصوتي';
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      const skyCanvas = document.getElementById('sky-canvas');
+      const skyCtx = skyCanvas.getContext('2d');
+
+      const skyState = {
+        yaw: 1.55,
+        pitch: 0.15,
+        targetYaw: 1.55,
+        targetPitch: 0.15,
+        zoom: 1.0,
+        targetZoom: 1.0,
+        isDragging: false,
+        lastX: 0,
+        lastY: 0,
+        dragDist: 0,
+        showAstrolabe: true,
+        showLines: true,
+        showLabels: true,
+        timePlaying: true,
+        timeSpeed: 60,
+        minutesOfDay: 1334,
+        selectedStar: STARS[0],
+        hoveredStar: null,
+        projectedStars: [],
+        hintStarId: null,
+        hintUntil: 0
+      };
+
+      const BG_STARS = [];
+      for (let i = 0; i < 280; i++) {
+        const theta = ((i * 137.508) % 360) * Math.PI / 180;
+        const z = -1 + (2 * (i + 0.5)) / 280;
+        const r = Math.sqrt(Math.max(0, 1 - z * z));
+        BG_STARS.push({
+          x: r * Math.cos(theta),
+          y: z,
+          z: r * Math.sin(theta),
+          size: 0.6 + (i % 5) * 0.28,
+          phase: i * 0.73,
+          tint: i % 9 === 0 ? '#9ED4FF' : (i % 13 === 0 ? '#FFD4A3' : '#F4F1EA')
+        });
+      }
+
+      function raDecToVec(raDeg, decDeg, lstOffsetRad) {
+        const ra = (raDeg * Math.PI) / 180 + lstOffsetRad;
+        const dec = (decDeg * Math.PI) / 180;
+        return {
+          x: Math.cos(dec) * Math.cos(ra),
+          y: Math.sin(dec),
+          z: Math.cos(dec) * Math.sin(ra)
+        };
+      }
+
+      function rotateVec(v, yaw, pitch) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const x1 = v.x * cy - v.z * sy;
+        const z1 = v.x * sy + v.z * cy;
+        const y1 = v.y;
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const y2 = y1 * cp - z1 * sp;
+        const z2 = y1 * sp + z1 * cp;
+        return { x: x1, y: y2, z: z2 };
+      }
+
+      function resizeCanvas(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+        }
+        return { w: rect.width, h: rect.height, dpr };
+      }
+
+      function drawSky(ts) {
+        const { w, h, dpr } = resizeCanvas(skyCanvas);
+        skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        skyState.yaw += (skyState.targetYaw - skyState.yaw) * 0.085;
+        skyState.pitch += (skyState.targetPitch - skyState.pitch) * 0.085;
+        skyState.zoom += (skyState.targetZoom - skyState.zoom) * 0.1;
+
+        if (skyState.timePlaying && !skyState.isDragging) {
+          const dtMin = (skyState.timeSpeed / 3600) * 0.85;
+          skyState.minutesOfDay = (skyState.minutesOfDay + dtMin) % 1440;
+          const scrubber = document.getElementById('time-scrubber');
+          if (scrubber) scrubber.value = Math.round(skyState.minutesOfDay);
+        }
+
+        const lstRad = (skyState.minutesOfDay / 1440) * Math.PI * 2;
+        const cx = w * 0.5;
+        const cy = h * 0.48;
+        const radius = Math.min(w, h) * 0.42 * skyState.zoom;
+
+        const hour = skyState.minutesOfDay / 60;
+        const isTwilight = (hour >= 5 && hour <= 7.5) || (hour >= 17.5 && hour <= 19.5);
+        const bgGrad = skyCtx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, Math.max(w, h) * 0.8);
+        if (isTwilight) {
+          bgGrad.addColorStop(0, '#132245');
+          bgGrad.addColorStop(0.55, '#0B1328');
+          bgGrad.addColorStop(1, '#04070E');
+        } else {
+          bgGrad.addColorStop(0, '#0C162D');
+          bgGrad.addColorStop(0.55, '#070C18');
+          bgGrad.addColorStop(1, '#03050B');
+        }
+        skyCtx.fillStyle = bgGrad;
+        skyCtx.fillRect(0, 0, w, h);
+
+        skyCtx.save();
+        skyCtx.translate(cx, cy);
+        skyCtx.rotate(skyState.yaw * 0.25 - 0.55);
+        const mwGrad = skyCtx.createLinearGradient(-w, -h * 0.15, w, h * 0.15);
+        mwGrad.addColorStop(0, 'rgba(110, 198, 255, 0)');
+        mwGrad.addColorStop(0.5, 'rgba(121, 199, 255, 0.055)');
+        mwGrad.addColorStop(1, 'rgba(216, 178, 92, 0)');
+        skyCtx.fillStyle = mwGrad;
+        skyCtx.fillRect(-w, -radius * 0.35, w * 2, radius * 0.7);
+        skyCtx.restore();
+
+        for (let i = 0; i < BG_STARS.length; i++) {
+          const s = BG_STARS[i];
+          const rot = rotateVec(s, skyState.yaw + lstRad * 0.4, skyState.pitch);
+          if (rot.z < -0.25) continue;
+          const depth = (rot.z + 1.2) / 2.2;
+          const sx = cx + rot.x * radius * 1.35;
+          const sy = cy - rot.y * radius * 1.35;
+          const twinkle = 0.45 + 0.55 * Math.sin(ts * 0.002 + s.phase);
+          skyCtx.globalAlpha = Math.max(0.08, depth * twinkle * 0.85);
+          skyCtx.fillStyle = s.tint;
+          skyCtx.beginPath();
+          skyCtx.arc(sx, sy, s.size * depth, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+        skyCtx.globalAlpha = 1;
+
+        if (skyState.showAstrolabe) {
+          skyCtx.save();
+          skyCtx.translate(cx, cy);
+
+          skyCtx.strokeStyle = 'rgba(216, 178, 92, 0.34)';
+          skyCtx.lineWidth = 1.4;
+          skyCtx.beginPath();
+          skyCtx.arc(0, 0, radius, 0, Math.PI * 2);
+          skyCtx.stroke();
+
+          skyCtx.save();
+          skyCtx.rotate(lstRad * 0.35 + skyState.yaw * 0.3);
+          skyCtx.strokeStyle = 'rgba(244, 220, 154, 0.22)';
+          skyCtx.setLineDash([4, 6]);
+          skyCtx.lineWidth = 1;
+          skyCtx.beginPath();
+          skyCtx.arc(0, 0, radius * 0.72, 0, Math.PI * 2);
+          skyCtx.stroke();
+          skyCtx.setLineDash([]);
+
+          skyCtx.strokeStyle = 'rgba(216, 178, 92, 0.28)';
+          skyCtx.lineWidth = 1.1;
+          skyCtx.beginPath();
+          skyCtx.arc(radius * 0.14, -radius * 0.08, radius * 0.52, 0, Math.PI * 2);
+          skyCtx.stroke();
+          skyCtx.restore();
+
+          for (let deg = 0; deg < 360; deg += 5) {
+            const rad = (deg * Math.PI) / 180;
+            const isMajor = deg % 30 === 0;
+            const innerR = radius - (isMajor ? 11 : 5);
+            skyCtx.strokeStyle = isMajor ? 'rgba(244, 220, 154, 0.5)' : 'rgba(216, 178, 92, 0.2)';
+            skyCtx.lineWidth = isMajor ? 1.3 : 0.8;
+            skyCtx.beginPath();
+            skyCtx.moveTo(Math.cos(rad) * innerR, Math.sin(rad) * innerR);
+            skyCtx.lineTo(Math.cos(rad) * radius, Math.sin(rad) * radius);
+            skyCtx.stroke();
+          }
+
+          skyCtx.strokeStyle = 'rgba(216, 178, 92, 0.12)';
+          skyCtx.lineWidth = 1;
+          skyCtx.beginPath();
+          skyCtx.moveTo(-radius, 0); skyCtx.lineTo(radius, 0);
+          skyCtx.moveTo(0, -radius); skyCtx.lineTo(0, radius);
+          skyCtx.stroke();
+
+          skyCtx.fillStyle = 'rgba(244, 220, 154, 0.65)';
+          skyCtx.font = '600 12px "IBM Plex Sans Arabic", sans-serif';
+          skyCtx.textAlign = 'center';
+          skyCtx.textBaseline = 'middle';
+          skyCtx.fillText('ش', 0, -radius - 14);
+          skyCtx.fillText('ج', 0, radius + 14);
+          skyCtx.fillText('شرق', radius + 22, 0);
+          skyCtx.fillText('غرب', -radius - 22, 0);
+
+          skyCtx.restore();
+        }
+
+        const projMap = {};
+        skyState.projectedStars = [];
+        for (let i = 0; i < STARS.length; i++) {
+          const st = STARS[i];
+          const v = raDecToVec(st.ra, st.dec, lstRad * 0.45);
+          const rot = rotateVec(v, skyState.yaw, skyState.pitch);
+          const sx = cx + rot.x * radius * 0.92;
+          const sy = cy - rot.y * radius * 0.92;
+          const visible = rot.z > -0.25;
+          const p = { star: st, x: sx, y: sy, z: rot.z, visible };
+          projMap[st.id] = p;
+          skyState.projectedStars.push(p);
+        }
+
+        if (skyState.showLines) {
+          skyCtx.save();
+          skyCtx.strokeStyle = 'rgba(121, 199, 255, 0.24)';
+          skyCtx.lineWidth = 1.1;
+          for (let i = 0; i < CONSTELLATION_EDGES.length; i++) {
+            const [aId, bId] = CONSTELLATION_EDGES[i];
+            const a = projMap[aId];
+            const b = projMap[bId];
+            if (a && b && a.visible && b.visible) {
+              skyCtx.beginPath();
+              skyCtx.moveTo(a.x, a.y);
+              skyCtx.lineTo(b.x, b.y);
+              skyCtx.stroke();
+            }
+          }
+          skyCtx.restore();
+        }
+
+        const nowMs = performance.now();
+        for (let i = 0; i < skyState.projectedStars.length; i++) {
+          const p = skyState.projectedStars[i];
+          if (!p.visible) continue;
+          const depth = Math.max(0.35, (p.z + 1) * 0.55);
+          const isSelected = skyState.selectedStar && skyState.selectedStar.id === p.star.id;
+          const isHovered = skyState.hoveredStar && skyState.hoveredStar.id === p.star.id;
+          const isHinted = skyState.hintStarId === p.star.id && nowMs < skyState.hintUntil;
+          const baseSize = Math.max(3.2, (5.2 - p.star.mag * 0.9) * depth);
+
+          const glow = skyCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, baseSize * 4.5);
+          glow.addColorStop(0, p.star.color);
+          glow.addColorStop(0.35, 'rgba(244, 220, 154, 0.28)');
+          glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          skyCtx.fillStyle = glow;
+          skyCtx.beginPath();
+          skyCtx.arc(p.x, p.y, baseSize * 4.5, 0, Math.PI * 2);
+          skyCtx.fill();
+
+          if (isSelected || isHovered || isHinted) {
+            const pulse = 1 + 0.16 * Math.sin(ts * 0.008);
+            skyCtx.strokeStyle = isHinted ? '#79C7FF' : '#F4DC9A';
+            skyCtx.lineWidth = isHinted ? 2 : 1.4;
+            skyCtx.beginPath();
+            skyCtx.arc(p.x, p.y, baseSize * 2.8 * pulse, 0, Math.PI * 2);
+            skyCtx.stroke();
+          }
+
+          skyCtx.fillStyle = '#FFFFFF';
+          skyCtx.beginPath();
+          skyCtx.arc(p.x, p.y, baseSize * 0.72, 0, Math.PI * 2);
+          skyCtx.fill();
+
+          if (skyState.showLabels && !gameState.active) {
+            skyCtx.font = isSelected ? '700 13px "IBM Plex Sans Arabic", sans-serif' : '500 11.5px "IBM Plex Sans Arabic", sans-serif';
+            skyCtx.fillStyle = isSelected ? '#FFF3D1' : 'rgba(245, 240, 230, 0.82)';
+            skyCtx.textAlign = 'center';
+            skyCtx.fillText(p.star.ar, p.x, p.y - baseSize - 9);
+          }
+        }
+
+        const hrs = Math.floor(skyState.minutesOfDay / 60) % 24;
+        const mins = Math.floor(skyState.minutesOfDay % 60);
+        const secs = Math.floor((skyState.minutesOfDay * 60) % 60);
+        const clockEl = document.getElementById('sidereal-clock');
+        if (clockEl) {
+          clockEl.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+        const azEl = document.getElementById('azimuth-readout');
+        if (azEl) {
+          const azDeg = (((Math.round((skyState.yaw * 180) / Math.PI)) % 360) + 360) % 360;
+          const altDeg = Math.round((skyState.pitch * 180) / Math.PI);
+          azEl.textContent = `AZ ${azDeg}° • ALT ${altDeg >= 0 ? '+' : ''}${altDeg}°`;
+        }
+
+        requestAnimationFrame(drawSky);
+      }
+
+      function focusStar(star, playSound = true) {
+        skyState.selectedStar = star;
+        const lstRad = (skyState.minutesOfDay / 1440) * Math.PI * 2;
+        const raRad = (star.ra * Math.PI) / 180 + lstRad * 0.45;
+        const decRad = (star.dec * Math.PI) / 180;
+        skyState.targetYaw = raRad - Math.PI * 0.5;
+        skyState.targetPitch = Math.max(-1.1, Math.min(1.1, decRad * 0.65));
+
+        document.getElementById('insp-ar-name').textContent = star.ar;
+        document.getElementById('insp-en-name').textContent = `${star.en} • ${star.bayer}`;
+        document.getElementById('insp-desc').textContent = star.desc;
+        document.getElementById('insp-dist').textContent = star.dist;
+        document.getElementById('insp-mag').textContent = star.mag > 0 ? `+${star.mag}` : `${star.mag}`;
+        document.getElementById('insp-const').textContent = star.constAr;
+        const dot = document.getElementById('insp-color-dot');
+        dot.style.backgroundColor = star.color;
+        dot.style.boxShadow = `0 0 14px ${star.color}`;
+
+        if (playSound) playStarChime(star.noteIdx);
+      }
+
+      skyCanvas.addEventListener('pointerdown', (e) => {
+        skyState.isDragging = true;
+        skyState.lastX = e.clientX;
+        skyState.lastY = e.clientY;
+        skyState.dragDist = 0;
+        skyCanvas.setPointerCapture(e.pointerId);
+      });
+
+      skyCanvas.addEventListener('pointermove', (e) => {
+        const rect = skyCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        if (skyState.isDragging) {
+          const dx = e.clientX - skyState.lastX;
+          const dy = e.clientY - skyState.lastY;
+          skyState.dragDist += Math.hypot(dx, dy);
+          skyState.targetYaw -= dx * 0.0065;
+          skyState.targetPitch = Math.max(-1.25, Math.min(1.25, skyState.targetPitch + dy * 0.0065));
+          skyState.lastX = e.clientX;
+          skyState.lastY = e.clientY;
+          return;
+        }
+
+        let found = null;
+        for (let i = 0; i < skyState.projectedStars.length; i++) {
+          const p = skyState.projectedStars[i];
+          if (!p.visible) continue;
+          if (Math.hypot(mx - p.x, my - p.y) < 22) {
+            found = p.star;
+            break;
+          }
+        }
+        skyState.hoveredStar = found;
+        skyCanvas.style.cursor = found ? 'pointer' : 'grab';
+      });
+
+      skyCanvas.addEventListener('pointerup', (e) => {
+        const wasClick = skyState.dragDist < 8;
+        skyState.isDragging = false;
+        if (!wasClick) return;
+
+        const rect = skyCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        let hit = null;
+        let bestD = 30;
+        for (let i = 0; i < skyState.projectedStars.length; i++) {
+          const p = skyState.projectedStars[i];
+          if (!p.visible) continue;
+          const d = Math.hypot(mx - p.x, my - p.y);
+          if (d < bestD) {
+            bestD = d;
+            hit = p.star;
+          }
+        }
+
+        if (hit) {
+          if (gameState.active) {
+            handleGameStarClick(hit);
+          } else {
+            focusStar(hit, true);
+          }
+        }
+      });
+
+      skyCanvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        skyState.targetZoom = Math.max(0.7, Math.min(1.65, skyState.targetZoom - e.deltaY * 0.0008));
+      }, { passive: false });
+
+      const gameState = {
+        active: false,
+        score: 0,
+        hits: 0,
+        timeLeft: 60,
+        target: null,
+        timerId: null,
+        bestScore: 0
+      };
+
+      try {
+        gameState.bestScore = parseInt(localStorage.getItem('astrolabe_best_score') || '0', 10) || 0;
+      } catch (e) {}
+      document.getElementById('best-score-badge').textContent = `${gameState.bestScore} نقطة`;
+
+      function pickNextTarget() {
+        const pool = STARS.filter((s) => !gameState.target || s.id !== gameState.target.id);
+        gameState.target = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById('game-target-name').textContent = gameState.target.ar;
+        document.getElementById('game-target-clue').textContent = gameState.target.clue;
+      }
+
+      function startGame() {
+        clearInterval(gameState.timerId);
+        gameState.active = true;
+        gameState.score = 0;
+        gameState.hits = 0;
+        gameState.timeLeft = 60;
+        skyState.hintStarId = null;
+
+        document.getElementById('game-hud').classList.remove('hidden');
+        document.getElementById('star-inspector').classList.add('hidden');
+        document.getElementById('result-modal').classList.add('hidden');
+        document.getElementById('game-score').textContent = '0';
+        document.getElementById('game-timer').textContent = '60s';
+        pickNextTarget();
+
+        document.getElementById('observatory').scrollIntoView({ behavior: 'smooth' });
+        showToast('بدأ تحدي الراصد! أدر القبة وانقر على النجم المطلوب');
+
+        gameState.timerId = setInterval(() => {
+          gameState.timeLeft -= 1;
+          document.getElementById('game-timer').textContent = `${gameState.timeLeft}s`;
+          if (gameState.timeLeft <= 0) {
+            endGame(true);
+          }
+        }, 1000);
+      }
+
+      function handleGameStarClick(star) {
+        if (!gameState.target) return;
+        if (star.id === gameState.target.id) {
+          gameState.hits += 1;
+          gameState.score += 100;
+          document.getElementById('game-score').textContent = String(gameState.score);
+          playFeedbackTone(true);
+          showToast(`أحسنت! رصدت ${star.ar} (+100 نقطة)`);
+          skyState.hintStarId = null;
+          pickNextTarget();
+        } else {
+          gameState.score = Math.max(0, gameState.score - 20);
+          document.getElementById('game-score').textContent = String(gameState.score);
+          playFeedbackTone(false);
+          showToast(`هذا نجم ${star.ar} — حاول مجدداً!`);
+        }
+      }
+
+      function endGame(showModal) {
+        clearInterval(gameState.timerId);
+        gameState.active = false;
+        skyState.hintStarId = null;
+        document.getElementById('game-hud').classList.add('hidden');
+        document.getElementById('star-inspector').classList.remove('hidden');
+
+        if (gameState.score > gameState.bestScore) {
+          gameState.bestScore = gameState.score;
+          try { localStorage.setItem('astrolabe_best_score', String(gameState.bestScore)); } catch (e) {}
+          document.getElementById('best-score-badge').textContent = `${gameState.bestScore} نقطة`;
+        }
+
+        if (showModal) {
+          let rank = 'الرتبة: راصد مبتدئ';
+          if (gameState.score >= 500) rank = 'الرتبة: شيخ الفلكيين';
+          else if (gameState.score >= 300) rank = 'الرتبة: فلكي متمرّس';
+          else if (gameState.score >= 100) rank = 'الرتبة: راصد نجوم';
+
+          document.getElementById('modal-rank').textContent = rank;
+          document.getElementById('modal-score').textContent = String(gameState.score);
+          document.getElementById('modal-hits').textContent = String(gameState.hits);
+          document.getElementById('result-modal').classList.remove('hidden');
+        }
+      }
+
+      function renderCatalog(filter) {
+        const grid = document.getElementById('star-catalog-grid');
+        const list = filter === 'all' ? STARS : STARS.filter((s) => s.type === filter);
+        grid.innerHTML = list.map((s) => `
+          <article data-star-id="${s.id}" class="star-catalog-card glass-subtle rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background:${s.color};box-shadow:0 0 10px ${s.color}"></span>
+                  <h3 class="font-editorial text-xl font-bold text-[#FFF3D1]">${s.ar}</h3>
+                </div>
+                <span class="font-mono-num text-[11px] px-2 py-0.5 rounded-lg bg-[#D8B25C]/12 text-[#F4DC9A]">${s.mag > 0 ? '+' + s.mag : s.mag}</span>
+              </div>
+              <div class="font-mono-num text-[11px] text-[#9CA6BA] mt-1">${s.en} • ${s.constAr}</div>
+              <p class="text-xs text-[#CBD3E3] mt-2.5 line-clamp-3 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2.5 border-t border-[#D8B25C]/12 text-[11px]">
+              <span class="font-mono-num text-[#6C778D]">${s.dist}</span>
+              <span class="text-[#D8B25C] font-medium inline-flex items-center gap-1">
+                <span>رصد في القبة</span>
+                <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+          </article>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('star-catalog-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-star-id]');
+        if (!card) return;
+        const st = STARS.find((s) => s.id === card.dataset.starId);
+        if (!st) return;
+        if (gameState.active) endGame(false);
+        focusStar(st, true);
+        document.getElementById('observatory').scrollIntoView({ behavior: 'smooth' });
+        showToast(`تم توجيه الأسطرلاب نحو ${st.ar}`);
+      });
+
+      document.querySelectorAll('.catalog-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.catalog-filter').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCatalog(btn.dataset.filter);
+        });
+      });
+
+      const geoCanvas = document.getElementById('geo-canvas');
+      const geoCtx = geoCanvas.getContext('2d');
+
+      const GEO_PALETTES = {
+        brass: { bg: '#060912', primary: '#D8B25C', secondary: '#F4DC9A', glow: 'rgba(216,178,92,0.28)' },
+        lapis: { bg: '#050A16', primary: '#5EB8FF', secondary: '#BBE3FF', glow: 'rgba(94,184,255,0.28)' },
+        emerald: { bg: '#05100D', primary: '#34D399', secondary: '#A7F3D0', glow: 'rgba(52,211,153,0.26)' },
+        crimson: { bg: '#12060B', primary: '#FB7185', secondary: '#FECDD3', glow: 'rgba(251,113,133,0.26)' }
+      };
+
+      const geoState = {
+        folds: 12,
+        depth: 0.48,
+        layers: 4,
+        palette: 'brass',
+        animate: true,
+        angle: 0
+      };
+
+      function renderGeometryToCtx(ctx, size, angleOffset, includeSignature) {
+        const pal = GEO_PALETTES[geoState.palette];
+        const cx = size / 2;
+        const cy = size / 2;
+        const maxR = size * 0.41;
+
+        const grad = ctx.createRadialGradient(cx, cy, maxR * 0.05, cx, cy, size * 0.68);
+        grad.addColorStop(0, '#10182B');
+        grad.addColorStop(1, pal.bg);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        ctx.strokeStyle = pal.glow;
+        ctx.lineWidth = size * 0.0022;
+        ctx.beginPath();
+        ctx.arc(0, 0, maxR * 1.06, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let layer = 0; layer < geoState.layers; layer++) {
+          const ratio = 1 - (layer / (geoState.layers + 0.6)) * 0.72;
+          const outerR = maxR * ratio;
+          const innerR = outerR * geoState.depth;
+          const rot = angleOffset * (layer % 2 === 0 ? 1 : -0.75) + (layer * Math.PI) / geoState.folds;
+
+          ctx.save();
+          ctx.rotate(rot);
+
+          ctx.beginPath();
+          const totalPts = geoState.folds * 2;
+          for (let i = 0; i <= totalPts; i++) {
+            const r = i % 2 === 0 ? outerR : innerR;
+            const a = (i * Math.PI) / geoState.folds;
+            const px = Math.cos(a) * r;
+            const py = Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = layer === 0 ? pal.secondary : pal.primary;
+          ctx.lineWidth = Math.max(1, size * (0.0032 - layer * 0.0003));
+          ctx.shadowColor = pal.primary;
+          ctx.shadowBlur = size * 0.015;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          ctx.strokeStyle = pal.glow;
+          ctx.lineWidth = Math.max(0.7, size * 0.0014);
+          const step = Math.max(2, Math.floor(geoState.folds / 3));
+          ctx.beginPath();
+          for (let i = 0; i < geoState.folds; i++) {
+            const a1 = (i * 2 * Math.PI) / geoState.folds;
+            const a2 = (((i + step) % geoState.folds) * 2 * Math.PI) / geoState.folds;
+            ctx.moveTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR);
+            ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = pal.secondary;
+          for (let i = 0; i < geoState.folds; i++) {
+            const a = (i * 2 * Math.PI) / geoState.folds;
+            ctx.beginPath();
+            ctx.arc(Math.cos(a) * outerR, Math.sin(a) * outerR, Math.max(1.5, size * 0.0038), 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        ctx.fillStyle = pal.secondary;
+        ctx.beginPath();
+        ctx.arc(0, 0, size * 0.012, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (includeSignature) {
+          ctx.fillStyle = pal.secondary;
+          ctx.font = `700 ${Math.round(size * 0.026)}px "Amiri", serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText('أَسْطُرلاب • مرسم الهندسة النجمية', cx, size - size * 0.04);
+        }
+      }
+
+      function drawGeometryLoop() {
+        const { w, h, dpr } = resizeCanvas(geoCanvas);
+        geoCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (geoState.animate) geoState.angle += 0.0025;
+        renderGeometryToCtx(geoCtx, Math.min(w, h), geoState.angle, false);
+        requestAnimationFrame(drawGeometryLoop);
+      }
+
+      const waveCanvas = document.getElementById('wave-canvas');
+      const waveCtx = waveCanvas.getContext('2d');
+      let wavePhase = 0;
+
+      function drawWaveLoop() {
+        const { w, h, dpr } = resizeCanvas(waveCanvas);
+        waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        waveCtx.fillStyle = '#04070E';
+        waveCtx.fillRect(0, 0, w, h);
+
+        wavePhase += audioState.isPlaying ? 0.055 : 0.018;
+        let dataArr = null;
+        if (audioState.analyser) {
+          dataArr = new Uint8Array(audioState.analyser.frequencyBinCount);
+          audioState.analyser.getByteTimeDomainData(dataArr);
+        }
+
+        waveCtx.beginPath();
+        const slices = 72;
+        for (let i = 0; i <= slices; i++) {
+          const x = (i / slices) * w;
+          let amp = Math.sin(i * 0.22 + wavePhase) * (audioState.isPlaying ? 16 : 6) * Math.sin((i / slices) * Math.PI);
+          if (dataArr) {
+            const idx = Math.floor((i / slices) * (dataArr.length - 1));
+            const sample = (dataArr[idx] - 128) / 128;
+            amp += sample * h * 0.42;
+          }
+          const y = h / 2 + amp;
+          if (i === 0) waveCtx.moveTo(x, y);
+          else waveCtx.lineTo(x, y);
+        }
+        const grad = waveCtx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, 'rgba(216, 178, 92, 0.2)');
+        grad.addColorStop(0.5, '#F4DC9A');
+        grad.addColorStop(1, 'rgba(121, 199, 255, 0.3)');
+        waveCtx.strokeStyle = grad;
+        waveCtx.lineWidth = 2;
+        waveCtx.stroke();
+
+        requestAnimationFrame(drawWaveLoop);
+      }
+
+      document.getElementById('header-audio-btn').addEventListener('click', toggleAmbientDrone);
+      document.getElementById('studio-audio-toggle').addEventListener('click', toggleAmbientDrone);
+      document.getElementById('header-game-btn').addEventListener('click', startGame);
+      document.getElementById('modal-replay-btn').addEventListener('click', startGame);
+      document.getElementById('modal-close-btn').addEventListener('click', () => {
+        document.getElementById('result-modal').classList.add('hidden');
+      });
+      document.getElementById('game-stop-btn').addEventListener('click', () => endGame(false));
+      document.getElementById('game-hint-btn').addEventListener('click', () => {
+        if (!gameState.target) return;
+        skyState.hintStarId = gameState.target.id;
+        skyState.hintUntil = performance.now() + 3500;
+        const lstRad = (skyState.minutesOfDay / 1440) * Math.PI * 2;
+        const raRad = (gameState.target.ra * Math.PI) / 180 + lstRad * 0.45;
+        skyState.targetYaw = raRad - Math.PI * 0.5;
+        skyState.targetPitch = Math.max(-1.1, Math.min(1.1, (gameState.target.dec * Math.PI) / 180 * 0.65));
+        showToast('تم تفعيل نبضة الرادار باتجاه النجم الهدف');
+      });
+
+      document.getElementById('insp-play-note').addEventListener('click', () => {
+        if (skyState.selectedStar) playStarChime(skyState.selectedStar.noteIdx, 1.15);
+      });
+
+      document.getElementById('zoom-in-btn').addEventListener('click', () => {
+        skyState.targetZoom = Math.min(1.65, skyState.targetZoom + 0.18);
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', () => {
+        skyState.targetZoom = Math.max(0.7, skyState.targetZoom - 0.18);
+      });
+      document.getElementById('reset-view-btn').addEventListener('click', () => {
+        skyState.targetZoom = 1.0;
+        focusStar(STARS[0], false);
+        showToast('تمت إعادة ضبط القبة السماوية');
+      });
+
+      document.getElementById('toggle-astrolabe').addEventListener('click', function () {
+        skyState.showAstrolabe = !skyState.showAstrolabe;
+        this.classList.toggle('active', skyState.showAstrolabe);
+      });
+      document.getElementById('toggle-lines').addEventListener('click', function () {
+        skyState.showLines = !skyState.showLines;
+        this.classList.toggle('active', skyState.showLines);
+      });
+      document.getElementById('toggle-labels').addEventListener('click', function () {
+        skyState.showLabels = !skyState.showLabels;
+        this.classList.toggle('active', skyState.showLabels);
+      });
+
+      document.getElementById('time-play-btn').addEventListener('click', function () {
+        skyState.timePlaying = !skyState.timePlaying;
+        this.classList.toggle('active', skyState.timePlaying);
+        document.getElementById('time-play-icon').setAttribute('data-lucide', skyState.timePlaying ? 'pause' : 'play');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('time-scrubber').addEventListener('input', (e) => {
+        skyState.minutesOfDay = parseFloat(e.target.value);
+      });
+
+      const SPEEDS = [1, 60, 600, 3600];
+      document.getElementById('time-speed-btn').addEventListener('click', function () {
+        const idx = (SPEEDS.indexOf(skyState.timeSpeed) + 1) % SPEEDS.length;
+        skyState.timeSpeed = SPEEDS[idx];
+        this.textContent = `${skyState.timeSpeed}x`;
+        document.getElementById('time-speed-label').textContent = `دوران فلكي • ${skyState.timeSpeed}x`;
+      });
+
+      function updateGeoLabels() {
+        document.getElementById('geo-folds-val').textContent = `${geoState.folds} رأس`;
+        document.getElementById('geo-depth-val').textContent = `${Math.round(geoState.depth * 100)}%`;
+        document.getElementById('geo-layers-val').textContent = `${geoState.layers} طبقات`;
+        document.getElementById('geo-formula-badge').textContent = `SYMMETRY: ${geoState.folds}-FOLD • R=${geoState.depth.toFixed(2)}`;
+      }
+      document.getElementById('geo-folds').addEventListener('input', (e) => {
+        geoState.folds = parseInt(e.target.value, 10);
+        updateGeoLabels();
+      });
+      document.getElementById('geo-depth').addEventListener('input', (e) => {
+        geoState.depth = parseInt(e.target.value, 10) / 100;
+        updateGeoLabels();
+      });
+      document.getElementById('geo-layers').addEventListener('input', (e) => {
+        geoState.layers = parseInt(e.target.value, 10);
+        updateGeoLabels();
+      });
+      document.querySelectorAll('.geo-palette-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.geo-palette-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          geoState.palette = btn.dataset.palette;
+        });
+      });
+      document.getElementById('geo-random-btn').addEventListener('click', () => {
+        const foldsArr = [6, 8, 10, 12, 16, 18, 20, 24];
+        const palArr = ['brass', 'lapis', 'emerald', 'crimson'];
+        geoState.folds = foldsArr[Math.floor(Math.random() * foldsArr.length)];
+        geoState.depth = (24 + Math.floor(Math.random() * 50)) / 100;
+        geoState.layers = 2 + Math.floor(Math.random() * 5);
+        geoState.palette = palArr[Math.floor(Math.random() * palArr.length)];
+        document.getElementById('geo-folds').value = geoState.folds;
+        document.getElementById('geo-depth').value = Math.round(geoState.depth * 100);
+        document.getElementById('geo-layers').value = geoState.layers;
+        document.querySelectorAll('.geo-palette-btn').forEach((b) => b.classList.toggle('active', b.dataset.palette === geoState.palette));
+        updateGeoLabels();
+        playStarChime(Math.floor(Math.random() * 6), 0.7);
+      });
+      document.getElementById('geo-animate-btn').addEventListener('click', function () {
+        geoState.animate = !geoState.animate;
+        this.classList.toggle('active', geoState.animate);
+        document.getElementById('geo-animate-icon').setAttribute('data-lucide', geoState.animate ? 'pause' : 'play');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('geo-export-btn').addEventListener('click', () => {
+        const off = document.createElement('canvas');
+        off.width = 1600;
+        off.height = 1600;
+        renderGeometryToCtx(off.getContext('2d'), 1600, geoState.angle, true);
+        const link = document.createElement('a');
+        link.download = `astrolabe-geometry-${geoState.folds}fold.png`;
+        link.href = off.toDataURL('image/png');
+        link.click();
+        showToast('تم تصدير اللوحة الهندسية بدقة 1600×1600 PNG');
+      });
+
+      document.querySelectorAll('.scale-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.scale-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          audioState.scale = btn.dataset.scale;
+          const labels = SCALES[audioState.scale].labels;
+          document.querySelectorAll('.note-pad').forEach((pad, i) => {
+            const sub = pad.querySelector('.font-mono-num');
+            if (sub && labels[i]) sub.textContent = labels[i];
+          });
+          if (audioState.isPlaying && audioState.droneOsc1 && audioState.droneOsc2) {
+            const base = SCALES[audioState.scale].drone;
+            audioState.droneOsc1.frequency.setTargetAtTime(base, audioState.ctx.currentTime, 0.2);
+            audioState.droneOsc2.frequency.setTargetAtTime(base * 1.5, audioState.ctx.currentTime, 0.2);
+          }
+          playStarChime(0, 0.9);
+        });
+      });
+
+      document.getElementById('audio-volume').addEventListener('input', (e) => {
+        audioState.volume = parseInt(e.target.value, 10) / 100;
+        document.getElementById('vol-label').textContent = `${e.target.value}%`;
+        if (audioState.masterGain) {
+          audioState.masterGain.gain.setTargetAtTime(audioState.volume * 0.45, audioState.ctx.currentTime, 0.05);
+        }
+      });
+
+      document.querySelectorAll('.note-pad').forEach((pad) => {
+        pad.addEventListener('click', () => {
+          const idx = parseInt(pad.dataset.noteIdx, 10);
+          playStarChime(idx, 1.15);
+          pad.classList.add('border-[#F4DC9A]', 'bg-[#D8B25C]/20');
+          setTimeout(() => pad.classList.remove('border-[#F4DC9A]', 'bg-[#D8B25C]/20'), 260);
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-section').forEach((sec) => observer.observe(sec));
+
+      window.addEventListener('load', () => {
+        if (window.lucide) lucide.createIcons();
+        renderCatalog('all');
+        focusStar(STARS[0], false);
+        updateGeoLabels();
+        document.getElementById('geo-animate-icon').setAttribute('data-lucide', 'pause');
+        if (window.lucide) lucide.createIcons();
+        requestAnimationFrame(drawSky);
+        requestAnimationFrame(drawGeometryLoop);
+        requestAnimationFrame(drawWaveLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
